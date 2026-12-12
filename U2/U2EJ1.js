@@ -32,7 +32,9 @@ class Car {
 
 //Escribe aquí tu solución / escriviu aquí la vostra solució:
 
-
+const myCar1 = new Car("Ford", "Mustang Boss 429", 7000, 375, 1969);
+const myCar2 = new Car("BMW","520d",1980, 136, 2002);
+const myCar3 = new Car("Mercedes-Benz", "280 SLC",2746, 136, 1979);
 
 
 
