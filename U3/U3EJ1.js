@@ -34,7 +34,25 @@ class Car {
 //Escribe aquí tu solución / escriviu aquí la vostra solució:
 
 
+class Car {
+  constructor(brand, model, displacement, horsePower, year) {
+    this.brand = brand;
+    this.model = model;
+    this.displacement = displacement;
+    this.horsePower = horsePower;
+    this.year = year;
+  }
 
+  // getter. retrive car description
+  get getCarDescription() {
+    return `${this.brand} ${this.model} ${this.displacement}cc`;
+  }
+
+  //setter. age of the vehicle
+  set carAntiguaty(antiguaty){
+    this.year = 2023 - antiguaty;
+  }
+}
 
 
 
