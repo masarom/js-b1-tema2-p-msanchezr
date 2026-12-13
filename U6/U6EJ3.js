@@ -22,7 +22,65 @@
 const myJSON = '[{"base":10,"height":5,"rightTriangle":true},{"base":10,"height":8.660254037844386,"rightTriangle":false},{"base":15,"height":7,"rightTriangle":true}]';
 
 //Escribe aquí tu solución / escriviu aquí la vostra solució:
+class Triangle {
+  constructor(base, height, rightTriangle) {
+    this.base = base;
+    this.height = height;
+    this.rightTriangle = rightTriangle;
+  }
 
+  get areaTriangle() {
+    return (this.base * this.height) / 2;
+  }
+
+  get rightHypotenuse() {
+    if (this.rightTriangle) {
+      function square(n){
+        return n*n;
+      }
+      const squaredBase = square(this.base);
+      const squaredHeight = square(this.height);
+      const result = Math.sqrt(squaredBase + squaredHeight);
+      return result;
+    } else {
+      return undefined;
+    }
+  }
+
+  get rightPerimeter() {
+    if (this.rightTriangle) {
+      return this.base + this.height + this.rightHypotenuse;
+    } else {
+      return undefined;
+    }
+  }
+
+  static rightTriangleUnion(triangle1, triangle2) {
+    const triangle1Perimeter = triangle1.rightPerimeter;
+    const triangle2Perimeter = triangle2.rightPerimeter;
+    return triangle1Perimeter + triangle2Perimeter + Math.abs(triangle1.height - triangle2.height);
+  }
+
+  static areaPoligon(triangles) {
+    const areasArray = triangles.map( triangle => (triangle.base * triangle.height) / 2);
+    const totalAreas = areasArray.reduce((accumulator, a) => accumulator + a, 0);
+    return totalAreas;
+  }
+
+  isEquilateral() {
+    if(this.height === (this.base * Math.sqrt(3)) / 2) {
+      return true;
+    } else { 
+      return false; 
+    }
+  }
+}
+
+const myTriangles = JSON.parse(myJSON).map( triangle => new Triangle(triangle.base, triangle.height,triangle.rightTriangle));
+
+const equilateralsTriangles = myTriangles.filter( triangle => triangle.isEquilateral());
+
+const newTrianglesJSON = JSON.stringify(equilateralsTriangles);
 
 
 

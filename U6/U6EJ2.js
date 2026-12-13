@@ -24,8 +24,63 @@
 const myJSON= '[{"brand":"Ford","model":"Mustang Boss 429","displacement":7000,"horsePower":375,"year":1969},{"brand":"BMW","model":"520d","displacement":1980,"horsePower":136,"year":2002},{"brand":"Mercedes-Benz","model":"280 SLC","displacement":2746,"horsePower":136,"year":1979}]';
 
 //Escribe aquí tu solución / escriviu aquí la vostra solució:
+class Car {
+  constructor(brand, model, displacement, horsePower, year) {
+    this.brand = brand;
+    this.model = model;
+    this.displacement = displacement;
+    this.horsePower = horsePower;
+    this.year = year;
+  }
 
+  // getter. retrive car description
+  get getCarDescription() {
+    return `${this.brand} ${this.model} ${this.displacement}cc`;
+  }
 
+  get antiguaty() {
+    return 2023 - this.year;
+  }
+
+  //setter. age of the vehicle
+  set carAntiguaty(antiguaty){
+    this.year = 2023 - antiguaty;
+  }
+
+  cv2kw() {
+    const electricPower = this.horsePower * 0.736;
+    return electricPower;
+  }
+  
+  /* better defined as a getter as it takes the values related to the object in the same context (this.year), not as a parameter in the method.
+  antiguaty(year) {
+    return 2023 - year;
+  } */
+
+  // class methods
+  static compareAntiguaty(car1, car2) {
+    if (car1.year > car2.year) {
+      return car2;
+	} else {
+		return car1;
+	}
+  }
+
+  static maxDisplacement(cars) {
+	const carsDisplacement = cars.map(car => {
+		return car.displacement;
+	});
+	const maxDisplacement = Math.max(...carsDisplacement);
+	const carWithMaxDisplacement = cars.find(car => car.displacement === maxDisplacement);
+	return carWithMaxDisplacement;
+  }
+}
+
+const myCars = JSON.parse(myJSON).map( car => new Car(car.brand, car.model, car.displacement, car.horsePower, car.year));
+
+const lessThan25 = myCars.filter(car => car.antiguaty < 25);
+
+const newCarsJSON = JSON.stringify(lessThan25);
 
 
 /**
