@@ -32,11 +32,56 @@
 	Finalment, crea almenys 3 objectes de la classe Car i fes 3 crides a aquests nous mètodes.
 */
 //Escribe aquí tu solución / escriviu aquí la vostra solució:
+class Car {
+  constructor(brand, model, displacement, horsePower, year) {
+    this.brand = brand;
+    this.model = model;
+    this.displacement = displacement;
+    this.horsePower = horsePower;
+    this.year = year;
+  }
 
+  // getter. retrive car description
+  get getCarDescription() {
+    return `${this.brand} ${this.model} ${this.displacement}cc`;
+  }
 
+  //setter. age of the vehicle
+  set carAntiguaty(antiguaty){
+    this.year = 2023 - antiguaty;
+  }
 
+  cv2kw() {
+	const electricPower = this.horsePower * 0.736;
+	return electricPower;
+  }
 
+  // class methods
+  static compareAntiguaty(car1, car2) {
+	if (car1.year > car2.year) {
+		return car2;
+	} else {
+		return car1;
+	}
+  }
 
+  static maxDisplacement(cars) {
+	const carsDisplacement = cars.map(car => {
+		return car.displacement;
+	});
+	const maxDisplacement = Math.max(...carsDisplacement);
+	const carWithMaxDisplacement = cars.find(car => car.displacement === maxDisplacement);
+	return carWithMaxDisplacement;
+  }
+}
+
+const myCar1 = new Car("Ford", "Mustang Boss 429", 7000, 375, 1969);
+const myCar2 = new Car("BMW","520d",1980, 136, 2002);
+const myCar3 = new Car("Mercedes-Benz", "280 SLC",2746, 136, 1979);
+
+console.log("horsePower to electric: " + JSON.stringify(myCar1.cv2kw()));
+console.log("compareAntiguaty: " + JSON.stringify(Car.compareAntiguaty(myCar2,myCar3)));
+console.log("maxDisplacement: " + JSON.stringify(Car.maxDisplacement([myCar1,myCar2,myCar3])));
 
 /**
  * TEST
